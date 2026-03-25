@@ -12,7 +12,7 @@ public class TrajectoryPreview : MonoBehaviour
     public int maxBounces = 5;
     public float ballRadius = 1f;
     public LayerMask collisionMask;
-    private GravityBall[] gravityBalls;
+    private Planet[] gravityBalls;
 
 
     private LineRenderer lr;
@@ -32,7 +32,7 @@ public class TrajectoryPreview : MonoBehaviour
     void Update()
     {
         // GravityBall listesini her frame güncelle (yeni obje eklenebilir)
-        gravityBalls = FindObjectsOfType<GravityBall>();
+        gravityBalls = FindObjectsOfType<Planet>();
 
         if (ballSpawner.haveBall)
             DrawTrajectory(ballSpawner.transform.position, Vector2.right * 10f);
@@ -73,7 +73,7 @@ public class TrajectoryPreview : MonoBehaviour
     {
         Vector2 totalGravityForce = Vector2.zero;
 
-        foreach (GravityBall gb in gravityBalls)
+        foreach (Planet gb in gravityBalls)
         {
             float distance = Vector2.Distance(gb.transform.position, pos);
             if (distance < gb.pullRadius && distance > 0.1f)

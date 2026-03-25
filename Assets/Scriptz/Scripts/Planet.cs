@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class Planet : MonoBehaviour
 {
-    public float gravityStrength;
-    public float pullRadius;
+   public float gravityStrength = 10f;
+    public float mass=10f;
+    public float pullRadius = 3f;
     private Rigidbody2D targetRb;
 
-
+   
     void FixedUpdate()
     {
         // Sahnedeki Ball'u bul
@@ -29,13 +30,26 @@ public class Planet : MonoBehaviour
             targetRb.AddForce(direction.normalized * force);
         }
     }
+//     void FixedUpdate()
+// {
+//     if (targetRb == null) return;
 
-    public void OnTriggerEnter2D(Collider2D other)
+//     float distance = Vector2.Distance(transform.position, targetRb.position);
+
+//     if (distance < pullRadius)
+//     {
+//         Vector2 direction = (Vector2)transform.position - targetRb.position;
+//         float force = gravityStrength / (distance * distance);
+//         Vector2 finalForce = direction.normalized * force;
+//         targetRb.AddForce(finalForce);
+//         Debug.Log($"Force: {finalForce} | magnitude: {finalForce.magnitude} | distance: {distance}");
+//     }
+// }
+
+    // Editörde yarıçapı göster
+    void OnDrawGizmosSelected()
     {
-        if (other.CompareTag("Ball"))
-        {
-            // Topu yok et
-            Destroy(other.gameObject);
-        }
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, pullRadius);
     }
 }

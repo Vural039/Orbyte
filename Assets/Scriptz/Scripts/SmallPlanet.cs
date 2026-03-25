@@ -9,5 +9,9 @@ public class SmallPlanet : Planet
         this.pullRadius = 5f;
     }
     
-   
+   void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, pullRadius);
+    }
 }

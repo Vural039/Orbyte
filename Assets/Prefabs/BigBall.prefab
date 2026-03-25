@@ -9,7 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 824540469572154315}
-  - component: {fileID: 2167820219252694114}
+  - component: {fileID: -7623740238254504446}
+  - component: {fileID: 3997421194223522556}
+  - component: {fileID: -5512709161401337328}
   - component: {fileID: 8673423426288222732}
   - component: {fileID: -4948635008717650785}
   m_Layer: 4
@@ -34,7 +36,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2167820219252694114
+--- !u!114 &-7623740238254504446
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -43,11 +45,40 @@ MonoBehaviour:
   m_GameObject: {fileID: 1537580559050180575}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2334245acf4d9b444bdd0ac112b8dbaf, type: 3}
+  m_Script: {fileID: 11500000, guid: 2cc1a779ab216b84eb36ab4a2689892c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GravityBall
-  gravityStrength: 20.6
-  pullRadius: 3
+  m_EditorClassIdentifier: Assembly-CSharp::Obstacle
+  levelManager: {fileID: 0}
+--- !u!114 &3997421194223522556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537580559050180575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1de1a5949f1568e46a5ec43aeb14c691, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Planet
+  gravityStrength: 0
+  mass: 10
+  pullRadius: 0
+--- !u!114 &-5512709161401337328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537580559050180575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c061fb69f3eb0b4c95118fe235a3995, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BigPlanet
+  gravityStrength: -0.63
+  mass: 10
+  pullRadius: 0
 --- !u!212 &8673423426288222732
 SpriteRenderer:
   serializedVersion: 2

@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+            Time.timeScale = 1f; // Oyun durmaz
         // Logic to restart the game, e.g., reloading the current scene
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }

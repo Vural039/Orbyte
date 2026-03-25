@@ -9,9 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2869276309702960135}
-  - component: {fileID: 191806271613707020}
+  - component: {fileID: -5839070744873203899}
+  - component: {fileID: -8219429782882851314}
   - component: {fileID: 539653873814051170}
-  m_Layer: 0
+  m_Layer: 4
   m_Name: SmallBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33,7 +34,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &191806271613707020
+--- !u!114 &-5839070744873203899
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,11 +43,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 4104752803190372833}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2334245acf4d9b444bdd0ac112b8dbaf, type: 3}
+  m_Script: {fileID: 11500000, guid: 1de1a5949f1568e46a5ec43aeb14c691, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GravityBall
-  gravityStrength: 10
-  pullRadius: 3
+  m_EditorClassIdentifier: Assembly-CSharp::Planet
+  gravityStrength: 1
+  mass: 10
+  pullRadius: 208.28
+--- !u!114 &-8219429782882851314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4104752803190372833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d390f634f897f6c44acbdde2648aee9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SmallPlanet
+  gravityStrength: 69.3
+  mass: 10
+  pullRadius: -61.51
 --- !u!212 &539653873814051170
 SpriteRenderer:
   serializedVersion: 2
