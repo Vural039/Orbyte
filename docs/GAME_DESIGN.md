@@ -102,9 +102,11 @@ The game is developed with Unity 2D and C#; the gravity code from the old Orbyte
 
 - [x] Prototype: one ship, one planet, drag and launch
 - [x] Core: inventory, wormhole, failure and retry
-- [ ] First 10 levels and a playtest with friends
+- [x] First 10 levels
+- [ ] Playtest with friends
 - [x] Remaining 20 levels, star system, menus
-- [ ] Audio, visual polish, rewarded ad integration and store preparation
+- [x] Audio and visual polish
+- [ ] Rewarded ad integration and store preparation
 
 ## Decisions
 
