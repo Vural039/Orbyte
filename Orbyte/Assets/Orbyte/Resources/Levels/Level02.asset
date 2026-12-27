@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7795f55d99c53103c69e6f460d315b65, type: 3}
+  m_Name: Level02
+  m_EditorClassIdentifier: 
+  tutorial: "Kristali de topla: bir y\u0131ld\u0131z daha kazan\u0131rs\u0131n."
+  shipStart: {x: 1.93, y: -4.5}
+  shipAngle: 82
+  shipSpeed: 3.13
+  goal: {x: 1.84, y: 4.32}
+  crystal: {x: 2.73, y: 1.27}
+  hasPortal: 0
+  portalIn: {x: 0, y: 0}
+  portalOut: {x: 0, y: 0}
+  objects: []
+  smallCount: 1
+  bigCount: 0
+  repulsorCount: 0
+  parPlanets: 1
+  solution:
+  - type: 0
+    position: {x: 0.98, y: 1.69}

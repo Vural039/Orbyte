@@ -57,3 +57,6 @@ sysinfo.txt
 
 # Generated lighting data
 LightingData.asset
+
+# Unity 6 temporary build folder
+.utmp/

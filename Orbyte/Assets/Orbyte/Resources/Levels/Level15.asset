@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7795f55d99c53103c69e6f460d315b65, type: 3}
+  m_Name: Level15
+  m_EditorClassIdentifier: 
+  tutorial: "Pembe gezegen gemiyi \u00e7ekmez, iter."
+  shipStart: {x: -1.04, y: -4.5}
+  shipAngle: 74
+  shipSpeed: 3.17
+  goal: {x: -2.77, y: 2.81}
+  crystal: {x: -0.26, y: -1.34}
+  hasPortal: 0
+  portalIn: {x: 0, y: 0}
+  portalOut: {x: 0, y: 0}
+  objects:
+  - type: 4
+    position: {x: 0.15, y: 5.14}
+    movable: 0
+    solutionPosition: {x: 0, y: 0}
+  - type: 4
+    position: {x: 3.54, y: -2.11}
+    movable: 0
+    solutionPosition: {x: 0, y: 0}
+  smallCount: 0
+  bigCount: 0
+  repulsorCount: 1
+  parPlanets: 1
+  solution:
+  - type: 3
+    position: {x: 1.25, y: -0.81}

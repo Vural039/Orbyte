@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7795f55d99c53103c69e6f460d315b65, type: 3}
+  m_Name: Level10
+  m_EditorClassIdentifier: 
+  tutorial: ""
+  shipStart: {x: 0.22, y: -4.5}
+  shipAngle: 59
+  shipSpeed: 3.16
+  goal: {x: 1.07, y: 4.38}
+  crystal: {x: 2.84, y: -0.04}
+  hasPortal: 0
+  portalIn: {x: 0, y: 0}
+  portalOut: {x: 0, y: 0}
+  objects:
+  - type: 4
+    position: {x: -3.15, y: -0.12}
+    movable: 0
+    solutionPosition: {x: 0, y: 0}
+  - type: 4
+    position: {x: 1.16, y: 0.43}
+    movable: 0
+    solutionPosition: {x: 0, y: 0}
+  - type: 4
+    position: {x: -2.8, y: 3.99}
+    movable: 0
+    solutionPosition: {x: 0, y: 0}
+  smallCount: 3
+  bigCount: 0
+  repulsorCount: 0
+  parPlanets: 2
+  solution:
+  - type: 0
+    position: {x: 1.78, y: 2.34}
+  - type: 0
+    position: {x: 2.16, y: 1.17}

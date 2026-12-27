@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7795f55d99c53103c69e6f460d315b65, type: 3}
+  m_Name: Level04
+  m_EditorClassIdentifier: 
+  tutorial: "B\u00f6l\u00fcmdeki baz\u0131 gezegenleri s\u00fcr\u00fckleyip ta\u015f\u0131yabilirsin."
+  shipStart: {x: -0.77, y: -4.5}
+  shipAngle: 87
+  shipSpeed: 2.96
+  goal: {x: 1.42, y: 4.65}
+  crystal: {x: -0.57, y: -0.66}
+  hasPortal: 0
+  portalIn: {x: 0, y: 0}
+  portalOut: {x: 0, y: 0}
+  objects:
+  - type: 1
+    position: {x: -0.09, y: 1.78}
+    movable: 1
+    solutionPosition: {x: 2.32, y: 2.83}
+  smallCount: 0
+  bigCount: 0
+  repulsorCount: 0
+  parPlanets: 0
+  solution: []
