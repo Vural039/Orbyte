@@ -1,135 +1,84 @@
-# 🚀Orbyte
+<p align="center">
+  <img src="docs/banner.png" alt="Orbyte: bend gravity, find the way home">
+</p>
 
-A physics-based 2D game where the player launches a ball and uses gravitational forces from nearby objects to navigate through space and reach a target.
+<p align="center">
+  <img src="https://img.shields.io/badge/Unity-6000.3.9f1-000000?logo=unity" alt="Unity 6000.3.9f1">
+  <img src="https://img.shields.io/badge/C%23-game%20code-512BD4" alt="C#">
+  <img src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white" alt="Android">
+  <img src="https://img.shields.io/badge/levels-30-FF7A59" alt="30 levels">
+</p>
 
-## 🎮 Gameplay
+**Orbyte** is a 2D physics puzzle game for mobile. A small alien is stranded far from home with no fuel left. Place planets, let their gravity bend the ship's path, and hop from wormhole to wormhole until it gets back.
 
-* Player launches a ball with an initial velocity
-* Gravity objects (planets) pull the ball based on distance
-* The trajectory is dynamically previewed before launching
-* Goal: reach the target using smart positioning and gravity mechanics
+<p align="center">
+  <img src="docs/gameplay.gif" width="324" alt="Placing planets and launching the ship on levels 3, 17 and 28">
+</p>
 
----
+## How it plays
 
-## 🧠 Core Mechanics
+1. **Plan.** Time is frozen. Drag planets from the inventory onto the field; a dotted line previews the start of the path.
+2. **Launch.** The ship leaves in the direction of the arrow, and only gravity steers it from there.
+3. **Adjust.** If it crashes or drifts away, your layout stays in place and the last path remains as a faint trail.
 
-### 1. Gravity System
+Each level awards up to three stars: reach the wormhole, collect the crystal, and stay within the planet limit.
 
-Each gravity object applies force to the ball:
+| Planning | Flight | Levels |
+| :---: | :---: | :---: |
+| <img src="docs/planning.png" width="240" alt="Planning phase of level 28"> | <img src="docs/flight.png" width="240" alt="Ship in flight on level 26"> | <img src="docs/levels.png" width="240" alt="Level select with three worlds"> |
 
-* Force decreases with distance
-* Only active within a certain radius (`pullRadius`)
-* Formula used:
+## What's out there
+
+| | Object | What it does | First seen |
+| :---: | --- | --- | :---: |
+| <img src="orbyte_assets/gezegen_kucuk.png" height="36" alt=""> | Small planet | Weak pull for fine corrections | 1 |
+| <img src="orbyte_assets/gezegen_buyuk.png" height="36" alt=""> | Big planet | Strong pull for sharp turns | 3 |
+| <img src="orbyte_assets/gezegen_sabit.png" height="36" alt=""> | Locked planet | Pulls, but can't be moved | 6 |
+| <img src="orbyte_assets/asteroit.png" height="36" alt=""> | Asteroid | No gravity, just something to crash into | 8 |
+| <img src="orbyte_assets/gezegen_itici.png" height="36" alt=""> | Repulsor | Pushes the ship away | 15 |
+| <img src="orbyte_assets/kara_delik.png" height="30" alt=""> | Black hole | Pulls very hard and swallows anything too close | 16 |
+| <img src="orbyte_assets/delik_giris.png" height="30" alt=""> | Portal | Enter green, exit yellow with the same speed and direction | 17 |
+
+## Under the hood
+
+- **Deterministic flight.** The ship doesn't use Unity's physics engine. [`Sim.cs`](Orbyte/Assets/Orbyte/Scripts/Sim.cs) advances it in fixed 0.02 s steps with `a = G·M / r²`, and each body acts only inside its visible ring.
+- **One simulation for everything.** The path preview, the real flight and the level checker all run the same code, so the preview matches the flight.
+- **Levels are data.** Each of the 30 levels is a `ScriptableObject` holding positions, inventory, star limit and a sample solution.
+- **Levels are checked before a build.** The Android build menu first flies every sample solution and stops if one misses the wormhole or the crystal.
+
+## Run it
+
+1. Clone the repository and open the inner `Orbyte/` folder with **Unity 6000.3.9f1**.
+2. Open `Assets/Orbyte/Scenes/Oyun.unity`.
+3. Set the Game view to a portrait size such as 1080×1920 and press Play.
+
+To build for Android, choose **Orbyte → Android APK Al** in the Unity menu. The result is written to `Orbyte/Builds/Orbyte.apk`. This needs Unity's Android Build Support module.
+
+To check the levels after editing them, choose **Orbyte → Bölümleri Doğrula**.
+
+## Project layout
 
 ```
-F ∝ gravityStrength / distance²
+Orbyte/Assets/Orbyte/
+├── Scripts/            Sim (physics), Board (field), Game (flow and screens), Ui
+├── Resources/Levels/   Level01–Level30
+├── Resources/          Sprites, audio, fonts
+├── Editor/             Build and level-check menus
+└── Scenes/Oyun.unity   The only scene
+orbyte_assets/          Original artwork
+docs/                   Images used in this README
 ```
 
----
+## Status
 
-### 2. Trajectory Prediction
+All 30 levels, the story, menus, sound and saved progress are in, and the game runs on Android. The in-game text is Turkish. Still open:
 
-The game calculates the future path of the ball before launch using:
+- [ ] Rewarded ad for the full-path hint (the hint is currently free)
+- [ ] iOS build
+- [ ] Store release
 
-* Velocity updates
-* Gravity forces
-* Linear damping
-* Time-based simulation steps
+The full design is in the [game design document](docs/GAME_DESIGN.md).
 
-This allows the player to plan shots precisely.
+## Credits
 
----
-
-### 3. Physics Simulation
-
-Custom simulation loop includes:
-
-* Acceleration: `a = F / m`
-* Velocity update
-* Damping (drag effect)
-* Position update
-
-All calculated manually for preview accuracy.
-
----
-
-## 🧩 Scripts Overview
-
-### `TrajectoryPreview.cs`
-
-* Simulates and renders predicted path
-* Uses `LineRenderer`
-* Recalculates every frame
----
-
-<img width="277" height="498" alt="Ekran görüntüsü 2026-03-25 125855" src="https://github.com/user-attachments/assets/2a7a537e-30dd-4cb1-a7ed-f164ecc5fdbd" />
-
-
----
-<img width="278" height="496" alt="Ekran görüntüsü 2026-03-25 125912" src="https://github.com/user-attachments/assets/b1b988f6-a90d-4cd5-9b01-bb2fd8d34026" />
-
-
-### `Planet.cs`
-
-* Defines gravity behavior
-* Key variables:
-
-  * `gravityStrength`
-  * `pullRadius`
-
-### `BallSpawner.cs`
-
-* Controls ball spawning
-* Tracks whether a ball is active (`haveBall`)
-
----
-
-## ⚙️ Configurable Parameters
-
-| Parameter         | Description             |
-| ----------------- | ----------------------- |
-| `maxPoints`       | Max trajectory points   |
-| `timeStep`        | Simulation step size    |
-| `gravityStrength` | Pull force of planets   |
-| `pullRadius`      | Effective gravity range |
-
----
-
-## 🛠️ Technical Notes
-
-* Uses `FindObjectsOfType<GravityBall>()` to detect gravity sources
-* Only **active objects** are included
-* Trajectory is simulated, not using Unity physics engine directly
-* Camera bounds limit simulation
-
----
-
-## ⚠️ Known Limitations
-
-* No bounce system yet
-* Uses simple Euler integration (can be improved)
-* Performance may drop with too many gravity objects
-
----
-
-## 💡 Future Improvements
-
-* Add bounce mechanics
-* Use more accurate integration (RK4)
-* Optimize gravity lookup (spatial partitioning)
-* Polish
-* More detailed sprites
-
----
-
-## 📦 Requirements
-
-* Unity 2D project
-* Rigidbody2D system
-* LineRenderer component
-
----
-
-## 🧑‍💻 Author
-
-Developed as a physics-based game experiment focusing on gravity simulation and trajectory prediction.
+Made by [Vural039](https://github.com/Vural039). In-game typeface: [Inter](https://rsms.me/inter/), SIL Open Font License.

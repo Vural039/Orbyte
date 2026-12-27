@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7795f55d99c53103c69e6f460d315b65, type: 3}
+  m_Name: Level06
+  m_EditorClassIdentifier: 
+  tutorial: "Kilitli gezegen ta\u015f\u0131namaz, ama \u00e7ekimini kullanabilirsin."
+  shipStart: {x: 1.15, y: -4.5}
+  shipAngle: 124
+  shipSpeed: 2.9
+  goal: {x: -2.93, y: 5.22}
+  crystal: {x: 0.39, y: -0.71}
+  hasPortal: 0
+  portalIn: {x: 0, y: 0}
+  portalOut: {x: 0, y: 0}
+  objects:
+  - type: 2
+    position: {x: 2.67, y: -2.51}
+    movable: 0
+    solutionPosition: {x: 0, y: 0}
+  smallCount: 2
+  bigCount: 0
+  repulsorCount: 0
+  parPlanets: 1
+  solution:
+  - type: 0
+    position: {x: -0.81, y: 1.06}
